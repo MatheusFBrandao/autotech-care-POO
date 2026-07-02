@@ -1,17 +1,31 @@
-// C. Diagrama de Caso de Uso: focado na interação do motorista com as funcionalidades principais.
 @startuml
 left to right direction
-actor "Cliente (Motorista)" as C
+actor "Cliente / Mecânico" as User
+actor "Sistema SQLite" as Sys
 
-rectangle "AutoTech Care System" {
-  usecase "Cadastrar Veículo" as UC1
-  usecase "Solicitar Diagnóstico IA" as UC2
-  usecase "Gerenciar Perfil de Usuário" as UC3
-  usecase "Visualizar Histórico de Consultas" as UC4
+rectangle "AutoTech Care - Sistema de Gestão" {
+    usecase "Autenticar no Sistema (Login)" as UC_Login
+    usecase "Cadastrar Veículo" as UC_CadVeiculo
+    usecase "Relatar Sintomas do Carro" as UC_Sintomas
+    usecase "Visualizar Diagnóstico Automotivo" as UC_VerDiag
+    usecase "Consultar Histórico de Manutenções" as UC_Historico
+    usecase "Visualizar Peças no Marketplace" as UC_Marketplace
+    usecase "Encerrar Sessão (Logout)" as UC_Logout
+
+    ' Amarrações de dependência lógica
+    UC_Sintomas ..> UC_VerDiag : <<include>>
+    UC_VerDiag ..> UC_Marketplace : <<extend>> : Sugere autopeças contextuais
 }
 
-C --> UC1
-C --> UC2
-C --> UC3
-C --> UC4
+User --> UC_Login
+User --> UC_CadVeiculo
+User --> UC_Sintomas
+User --> UC_Historico
+User --> UC_Marketplace
+User --> UC_Logout
+
+UC_Login --> Sys
+UC_CadVeiculo --> Sys
+UC_VerDiag --> Sys
+UC_Historico --> Sys
 @enduml

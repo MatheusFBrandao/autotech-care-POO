@@ -1,21 +1,47 @@
-// B. Diagrama de Sequência (Caso de Uso: Diagnóstico): este diagrama mostra a "conversa" entre os objetos quando o usuário pede um diagnóstico.
 @startuml
-actor Cliente
-participant "InterfaceApp" as UI
-participant "DiagnosticoIA" as IA
-participant "HistoricoManutencao" as Hist
+autonumber
+actor Usuario
+boundary DiagnosticoView as UI
+control DiagnosticoIA as IA
+entity RegraDiagnostico as Regra
+database HistoricoDAO as DAO
+database SQLite as DB
 
-Cliente -> UI: Relata sintoma ("Bateria fraca")
-UI -> IA: processarSintomas("Bateria fraca")
+Usuario -> UI : Digita sintomas e clica em "Analisar"
+activate UI
+
+UI -> IA : processarSintomas(texto)
 activate IA
-IA --> UI: retorna "Trocar Bateria (Probabilidade 90%)"
+
+create Regra
+IA -> Regra : Instancia e varre lista de regras especialistas
+
+loop Para cada Regra especialista na lista
+    IA -> Regra : verificar(texto)
+    activate Regra
+    Regra --> IA : Retorna trecho do laudo (ou vazio)
+    deactivate Regra
+end
+
+IA --> UI : Retorna Laudo Consolidado Completo
 deactivate IA
 
-UI -> Hist: new HistoricoManutencao(Date, "Troca Sugerida")
-activate Hist
-Hist -> Hist: vincularAoCarro()
-Hist --> UI: Confirmação de salvamento
-deactivate Hist
+UI -> DAO : salvarDiagnostico(laudo)
+activate DAO
 
-UI -> Cliente: Exibe Diagnóstico e Salva no Histórico
+DAO -> DB : INSERT INTO historico_manutencao...
+activate DB
+DB --> DAO : Confirmacao de salvamento
+deactivate DB
+
+DAO --> UI : Sucesso na persistência
+deactivate DAO
+
+create boundary DetalheDiagnosticoDialog as Modal
+UI -> Modal : exibeModal(laudo)
+activate Modal
+Modal --> Usuario : Exibe laudo formatado com quebra de linha
+deactivate Modal
+
+deactivate UI
 @enduml

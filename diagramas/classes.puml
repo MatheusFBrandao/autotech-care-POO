@@ -1,52 +1,121 @@
-// A. Diagrama de Classes: utilizando a hierarquia que definimos (Herança e Interface).
 @startuml
-title Diagrama de Classes - AutoTech Care
-left to right direction
+package com.autotechcare.model {
+    interface IVerificavel {
+        + realizarCheckup(): String
+    }
 
-class Cliente {
-    - nome: String
-    - telefone: String
-    + adicionarVeiculo(carro: Carro): void
+    abstract class Carro {
+        - modelo: String
+        - placa: String
+        + getModelo(): String
+        + getPlaca(): String
+    }
+
+    class CarroBateria {
+        - vidaUtilMeses: int
+        + realizarCheckup(): String
+    }
+
+    class CarroMotor {
+        - nivelOleo: double
+        + realizarCheckup(): String
+    }
+
+    class Cliente {
+        - nome: String
+        - telefone: String
+        - veiculos: List<Carro>
+        + adicionarVeiculo(carro: Carro): void
+    }
+
+    class Produto {
+        - id: int
+        - nome: String
+        - preco: double
+        - categoria: String
+    }
+
+    Carro <|-- CarroBateria
+    Carro <|-- CarroMotor
+    IVerificavel <|.. CarroBateria
+    IVerificavel <|.. CarroMotor
+    Cliente "1" *-- "0..*" Carro
 }
 
-abstract class Carro {
-    # modelo: String
-    # placa: String
+package com.autotechcare.service {
+    class DatabaseManager {
+        + getConnection(): Connection
+    }
+
+    class ClienteDAO {
+        + salvar(cliente: Cliente): void
+        + buscarPorId(id: int): Cliente
+    }
+
+    class CarroDAO {
+        + salvar(carro: Carro, clienteId: int): void
+    }
+
+    class HistoricoDAO {
+        + salvarDiagnostico(laudo: String): void
+    }
+
+    abstract class RegraDiagnostico {
+        + {abstract} verificar(sintomas: String): String
+    }
+
+    class RegraMecanicaMotor
+    class RegraEletrica
+    class RegraFreios
+    class RegraArrefecimento
+    class RegraPneusSuspensao
+    class RegraGenerica
+
+    RegraDiagnostico <|-- RegraMecanicaMotor
+    RegraDiagnostico <|-- RegraEletrica
+    RegraDiagnostico <|-- RegraFreios
+    RegraDiagnostico <|-- RegraArrefecimento
+    RegraDiagnostico <|-- RegraPneusSuspensao
+    RegraDiagnostico <|-- RegraGenerica
+
+    class DiagnosticoIA {
+        - regras: List<RegraDiagnostico>
+        + processarSintomas(sintomas: String): String
+    }
+
+    class SessionManager {
+        - usuarioLogado: Cliente
+        + {static} getInstance(): SessionManager
+    }
+
+    DiagnosticoIA "1" o-- "0..*" RegraDiagnostico
 }
 
-class CarroBateria {
-    - vidaUtilMeses: int
-    + realizarCheckup(): String
+package com.autotechcare.ui {
+    class Main {
+        + main(args: String[]): void
+    }
+
+    class MainLayout
+    class LoginView
+    class DiagnosticoView
+    class HistoricoView
+    class MarketplaceView
+
+    class CadastroVeiculoDialog
+    class DetalheDiagnosticoDialog
+
+    MainLayout --> LoginView
+    MainLayout --> DiagnosticoView
+    MainLayout --> HistoricoView
+    MainLayout --> MarketplaceView
+    DiagnosticoView ..> DetalheDiagnosticoDialog
+    MainLayout ..> CadastroVeiculoDialog
 }
 
-class CarroMotor {
-    - nivelOleo: double
-    + realizarCheckup(): String
-}
-
-interface IVerificavel {
-    + realizarCheckup(): String
-}
-
-class HistoricoManutencao {
-    - data: Date
-    - descricao: String
-    - carro: Carro
-    + gerarRelatorio(): void
-}
-
-class DiagnosticoIA {
-    - sintomaRelatado: String
-    + processarSintomas(): String
-}
-
-' Relações estruturais
-Cliente "1" --> "*" Carro : possui
-Carro <|-- CarroBateria
-Carro <|-- CarroMotor
-IVerificavel <|.. CarroBateria
-IVerificavel <|.. CarroMotor
-
-HistoricoManutencao "*" --> "1" Carro : registrado_para
-HistoricoManutencao "1" --> "1" DiagnosticoIA : gera_resultado
+' Relacionamentos entre pacotes
+com.autotechcare.ui.DiagnosticoView --> com.autotechcare.service.DiagnosticoIA
+com.autotechcare.ui.LoginView --> com.autotechcare.service.SessionManager
+com.autotechcare.service.ClienteDAO --> com.autotechcare.service.DatabaseManager
+com.autotechcare.service.HistoricoDAO --> com.autotechcare.service.DatabaseManager
 @enduml

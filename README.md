@@ -96,17 +96,30 @@ com.autotechcare
 
 ---
 
-## 5. Pré-requisitos e Execução
+### 5. Pré-requisitos e Execução
 
-### 5.1 Pré-requisitos Técnicos
-* Java Development Kit (JDK) 21 ou superior.
-* Apache Maven 3.8 ou superior.
+#### 5.1 Pré-requisitos Técnicos
 
-### 5.2 Como Executar o Projeto
-O Maven resolverá todas as dependências do JavaFX 21 e do driver JDBC do SQLite automaticamente. Abra o terminal na raiz do projeto e execute:
+*   Java Development Kit (JDK) 21 ou superior.
+*   Apache Maven 3.8 ou superior.
+
+#### 5.2 Como Executar o Projeto
+
+Você pode executar o projeto utilizando uma IDE configurada ou diretamente pelo terminal.
+
+**Opção 1: Via IntelliJ IDEA (Recomendado)**
+
+1.  Abra o IntelliJ IDEA e selecione a opção de abrir o projeto.
+2.  Navegue até a pasta raiz e selecione o arquivo `pom.xml`.
+3.  Aguarde a IDE indexar o projeto e carregar automaticamente as dependências do JavaFX e SQLite.
+4.  No painel lateral direito, acesse a aba **Maven**, navegue até `autotech-care` > `Plugins` > `javafx` e dê um duplo clique em **`javafx:run`**.
+
+**Opção 2: Via Terminal**
+
+O Maven resolverá todas as dependências do JavaFX 21 e do driver JDBC do SQLite automaticamente.
 
 ```bash
-mvn clean javafx:run
+mvn javafx:run
 ```
 
 Para gerar os binários compilados empacotados, execute `mvn clean package`. O banco de dados local `autotech.db` será gerado automaticamente no diretório de execução assim que o aplicativo inicializar.

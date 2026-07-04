@@ -1,4 +1,4 @@
-[Relatorio_Frontend_Pedro_Victor.md]
+
 # Relatório Individual de Conclusão de Projeto: Pedro Victor
 
 **Cargo Cadastrado:** Desenvolvedor Frontend (UI/UX Engineer)

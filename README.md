@@ -85,6 +85,10 @@ com.autotechcare
 
   ![Diagrama de Casos de Uso - Versão Final](https://www.plantuml.com/plantuml/dpng/TLDDYnGn4BtthoZceXvclSlIx3AA7dP17Psh5Ecojp2T6fAA-85_HWyBWgV1Nv0_Pj93chImSykhzwfUlQc-2efUusGxInyLLC3pUASmi2UZBAv3e-9XixDCJWcUmYsPzDEnaGrWWFU1VENiEIXD2FitDwmqb_TVGzULLkX6Ix2vZYhloDp13Zt15gfa87X9GTEltFLx1_aN0naCPmavPOCUd2o2npSoidjozh3xCB_MkXqE6DHdsO7I7nEjL7Ak78WBibQy9OkAFizmAbFc3b9y-aLO2slPWKD4oz-oyZdZwD8fA1k1ikiaofyN_O5yOVpdKro8jinznK7JoHVjG72BhcoUxjDV2hL3eKXXF6ZXDQNxp7MI6_XFf4UBXggyWTODNZX3tfVTAOJyBypvIjGsuFpiPjKZk9umiy_MYjU1ZkI6zDiPHh3fDBB1Gcr3WukBlWa1di7b9JjZuq1zNyXDiN8RlpEVlcYUq_VviOyZUGACAiVpoaQSPa943jsFhYkN2Tjjlvn7YxGtqCBLR0iseRTecsMBrwJgs1alty5gQelMfIlKZbp0At93dEm_)
 
+Para entender detalhadamente o comportamento do nosso motor de diagnósticos, regras de negócio e como o sistema se comporta em casos de sucesso ou falhas, acesse:
+
+* [Especificação do Caso de Uso (UC-01 - Diagnóstico via IA)](docs/diagnostico.md)
+
 ---
 
 ## 4. Funcionalidades de Destaque (Etapa Atual)

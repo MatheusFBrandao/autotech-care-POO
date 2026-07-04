@@ -1,22 +1,18 @@
-\# RELATÓRIO INDIVIDUAL DE CONCLUSÃO DE PROJETO
+\# Relatório Individual de Conclusão de Projeto
+
+\## Segunda Etapa do Projeto
 
 
 
-\## Disciplina
+\*\*Aluno:\*\* Henrique Brito  
 
-Projeto Integrador
+\*\*Cargo:\*\* Líder Técnico (Tech Lead)  
 
+\*\*Disciplina:\*\* Programação Orientada a Objetos  
 
+\*\*Projeto:\*\* Sistema Desktop de Gerenciamento Automotivo  
 
-\## Aluno
-
-\*\*Henrique Brito\*\*
-
-
-
-\## Cargo
-
-\*\*Líder Técnico (Tech Lead)\*\*
+\*\*Tecnologias Utilizadas:\*\* Java 21, JavaFX, Maven, SQLite, Git e GitHub
 
 
 
@@ -28,11 +24,15 @@ Projeto Integrador
 
 
 
-Durante a segunda etapa do desenvolvimento do projeto, atuei como Líder Técnico (Tech Lead), sendo responsável pela definição da arquitetura técnica da aplicação, organização do ambiente de desenvolvimento, configuração das ferramentas utilizadas pela equipe e implementação de funcionalidades essenciais para o funcionamento do sistema.
+Durante a segunda etapa do projeto permaneci atuando como \*\*Líder Técnico (Tech Lead)\*\* da equipe, assumindo responsabilidades relacionadas tanto à organização do desenvolvimento quanto à implementação de componentes fundamentais da arquitetura da aplicação.
 
 
 
-Além do desenvolvimento de código, também participei da padronização do projeto, da revisão técnica das implementações realizadas pelos integrantes e da integração das contribuições na versão principal da aplicação.
+Além da supervisão do fluxo de trabalho da equipe, participei diretamente da evolução técnica do sistema, auxiliando na migração da aplicação de uma arquitetura baseada em terminal para uma aplicação Desktop utilizando \*\*JavaFX\*\*, organizando o ambiente de desenvolvimento através do \*\*Apache Maven\*\* e implementando o mecanismo responsável pelo gerenciamento da sessão do usuário.
+
+
+
+As atividades realizadas tiveram como principal objetivo garantir que todos os integrantes trabalhassem sobre uma mesma base tecnológica, reduzindo conflitos durante a integração do código e permitindo uma evolução organizada do projeto.
 
 
 
@@ -48,27 +48,29 @@ Além do desenvolvimento de código, também participei da padronização do pro
 
 
 
-Assumi a responsabilidade pela organização do fluxo de desenvolvimento utilizando GitHub e Git Flow, garantindo uma estrutura organizada para evolução do projeto.
+Fiquei responsável por administrar toda a estrutura de desenvolvimento da equipe utilizando Git e GitHub.
 
 
 
-As principais atividades desenvolvidas foram:
+Entre minhas responsabilidades estiveram:
 
 
 
-\- Organização das branches do projeto;
+\- organização do fluxo de branches;
 
-\- Revisão técnica de Pull Requests;
+\- acompanhamento dos Pull Requests;
 
-\- Validação das alterações antes da integração com a branch principal (main);
+\- realização de Code Reviews;
 
-\- Padronização do fluxo de desenvolvimento da equipe;
+\- integração das funcionalidades desenvolvidas pelos integrantes;
 
-\- Controle da estabilidade do repositório.
+\- manutenção da estabilidade da branch principal (main);
+
+\- auxílio na resolução de conflitos durante merges.
 
 
 
-Essa organização permitiu que o desenvolvimento ocorresse de maneira simultânea entre os integrantes sem comprometer a integridade do código.
+Essa organização permitiu que o projeto evoluísse de forma colaborativa, minimizando perdas de código e facilitando a integração contínua das funcionalidades implementadas.
 
 
 
@@ -80,59 +82,29 @@ Essa organização permitiu que o desenvolvimento ocorresse de maneira simultân
 
 
 
-Outra responsabilidade importante foi estruturar todo o ambiente de desenvolvimento utilizando Apache Maven.
+Outra responsabilidade assumida foi a configuração da infraestrutura do projeto utilizando o \*\*Apache Maven\*\*.
 
 
 
-A configuração realizada permitiu:
+Através do arquivo `pom.xml` foram definidos:
 
 
 
-\- Padronização das dependências;
+\- versão do Java utilizada (JDK 21);
 
-\- Automatização do processo de compilação;
+\- gerenciamento automático das dependências;
 
-\- Configuração do JavaFX;
+\- configuração do JavaFX;
 
-\- Integração do banco SQLite;
+\- integração do driver SQLite;
 
-\- Compatibilidade entre os ambientes dos integrantes.
+\- padronização do processo de compilação;
 
-
-
-O arquivo \*\*pom.xml\*\* tornou-se o ponto central da configuração do projeto, evitando incompatibilidades de bibliotecas e reduzindo problemas de configuração entre diferentes computadores.
+\- configuração do plugin responsável pela execução da aplicação.
 
 
 
-\---
-
-
-
-\## 2.3 Gerenciamento de Sessão
-
-
-
-Também fui responsável pela implementação da arquitetura de gerenciamento de sessão da aplicação.
-
-
-
-Foi desenvolvida uma classe responsável por manter o usuário autenticado durante toda a utilização do sistema.
-
-
-
-Essa implementação trouxe diversas vantagens:
-
-
-
-\- Centralização do usuário logado;
-
-\- Menor acoplamento entre telas;
-
-\- Facilidade de manutenção;
-
-\- Organização da arquitetura;
-
-\- Compartilhamento seguro das informações do usuário.
+Essa padronização eliminou diversos problemas de incompatibilidade entre os ambientes dos integrantes da equipe, tornando o processo de desenvolvimento muito mais consistente.
 
 
 
@@ -140,37 +112,67 @@ Essa implementação trouxe diversas vantagens:
 
 
 
-\# 3. Principais Implementações
+\## 2.3 Desenvolvimento do Gerenciador de Sessão
 
 
 
-\## Configuração do pom.xml
+Também fui responsável pela implementação do mecanismo de autenticação da aplicação.
 
 
 
-Durante esta etapa configurei completamente o ambiente Maven da aplicação.
+Foi desenvolvida a classe `SessionManager`, responsável por centralizar todas as informações referentes ao usuário autenticado.
 
 
 
-Entre as principais configurações realizadas destacam-se:
+As principais funcionalidades implementadas foram:
 
 
 
-\- Definição da versão JDK 21;
+\- autenticação do usuário;
 
-\- Configuração do JavaFX 21;
+\- armazenamento temporário da sessão;
 
-\- Inclusão do JavaFX Controls;
+\- disponibilização dos dados para as demais telas;
 
-\- Inclusão do JavaFX FXML;
+\- encerramento seguro da sessão;
 
-\- Configuração do SQLite JDBC;
-
-\- Configuração do plugin responsável pela execução da aplicação.
+\- limpeza dos dados em memória durante o logout.
 
 
 
-Essas configurações passaram a ser utilizadas por toda a equipe durante o desenvolvimento.
+Esse componente evitou que diferentes telas precisassem trocar objetos diretamente entre si, reduzindo o acoplamento entre os módulos da aplicação.
+
+
+
+\---
+
+
+
+\# 3. Principais Contribuições Técnicas
+
+
+
+\## Configuração do Projeto (pom.xml)
+
+
+
+Realizei toda a configuração inicial do projeto Maven, incluindo:
+
+
+
+\- definição do compilador Java 21;
+
+\- inclusão das bibliotecas JavaFX;
+
+\- integração do driver JDBC para SQLite;
+
+\- configuração do plugin de execução do JavaFX;
+
+\- organização da estrutura de build do projeto.
+
+
+
+Essa configuração tornou possível que qualquer integrante pudesse clonar o repositório e executar o sistema com poucas etapas de configuração.
 
 
 
@@ -182,59 +184,25 @@ Essas configurações passaram a ser utilizadas por toda a equipe durante o dese
 
 
 
-Foi criada uma classe responsável pelo gerenciamento centralizado da sessão.
+Foi criada uma classe responsável pelo gerenciamento centralizado da sessão do usuário.
 
 
 
-Entre as funcionalidades implementadas destacam-se:
+Essa implementação disponibilizou métodos como:
 
 
 
-\- Login do usuário;
+\- `login(Cliente cliente)`
 
-\- Logout;
+\- `logout()`
 
-\- Recuperação do usuário autenticado;
+\- recuperação do usuário autenticado
 
-\- Controle do estado da aplicação;
-
-\- Limpeza das informações da sessão.
+\- verificação do estado da sessão
 
 
 
-Essa implementação facilitou significativamente a comunicação entre as telas do sistema Desktop.
-
-
-
-\---
-
-
-
-\# 4. Contribuições Arquiteturais
-
-
-
-Além das implementações diretamente relacionadas ao código, participei das decisões de arquitetura do projeto.
-
-
-
-Entre elas destacam-se:
-
-
-
-\- Definição da organização dos pacotes;
-
-\- Padronização do projeto Maven;
-
-\- Organização da estrutura Desktop utilizando JavaFX;
-
-\- Integração entre Front-end e Back-end;
-
-\- Revisão técnica das implementações da equipe.
-
-
-
-Essas atividades contribuíram para manter o projeto organizado e facilitaram futuras expansões da aplicação.
+Essa arquitetura simplificou a comunicação entre as telas do sistema e tornou o código mais organizado.
 
 
 
@@ -242,7 +210,39 @@ Essas atividades contribuíram para manter o projeto organizado e facilitaram fu
 
 
 
-\# 5. Principais Desafios
+\## Organização do Ambiente de Desenvolvimento
+
+
+
+Além da implementação de código, participei da organização da estrutura geral do projeto, auxiliando na definição da arquitetura utilizada durante a segunda etapa.
+
+
+
+Foram padronizados:
+
+
+
+\- organização das pastas;
+
+\- dependências;
+
+\- estrutura Maven;
+
+\- fluxo de integração do código;
+
+\- boas práticas de versionamento.
+
+
+
+\---
+
+
+
+\# 4. Desafios Técnicos Encontrados
+
+
+
+Durante o desenvolvimento alguns desafios precisaram ser solucionados.
 
 
 
@@ -250,21 +250,15 @@ Essas atividades contribuíram para manter o projeto organizado e facilitaram fu
 
 
 
-O maior desafio encontrado durante a segunda etapa foi transformar um sistema inicialmente desenvolvido para execução em terminal em uma aplicação Desktop baseada em JavaFX.
+A maior mudança da segunda etapa foi a migração de uma aplicação baseada em terminal para uma aplicação Desktop utilizando JavaFX.
 
 
 
-Essa mudança exigiu:
+Essa mudança exigiu uma reorganização completa da arquitetura do sistema, principalmente no gerenciamento das informações compartilhadas entre diferentes telas.
 
 
 
-\- reorganização da arquitetura;
-
-\- adaptação das classes;
-
-\- criação de um mecanismo de sessão;
-
-\- separação entre interface gráfica e regras de negócio.
+A criação do `SessionManager` foi fundamental para resolver esse problema.
 
 
 
@@ -272,15 +266,29 @@ Essa mudança exigiu:
 
 
 
-\## Configuração do Ambiente
+\## Compatibilidade entre Ambientes
 
 
 
-Outro desafio importante foi garantir que todos os integrantes conseguissem executar corretamente o projeto.
+Outro desafio importante foi garantir que todos os integrantes conseguissem executar corretamente o projeto em seus computadores.
 
 
 
-Foram realizados diversos ajustes no Maven até que fosse possível executar o JavaFX de forma padronizada em todos os computadores da equipe.
+Para isso foi necessário configurar corretamente:
+
+
+
+\- plugins Maven;
+
+\- dependências JavaFX;
+
+\- bibliotecas SQLite;
+
+\- parâmetros de compilação.
+
+
+
+Após essa configuração o processo de execução tornou-se praticamente idêntico para toda a equipe.
 
 
 
@@ -288,37 +296,43 @@ Foram realizados diversos ajustes no Maven até que fosse possível executar o J
 
 
 
-\# 6. Conhecimentos Adquiridos
+\# 5. Conhecimentos Adquiridos
 
 
 
-Durante esta etapa aprofundei meus conhecimentos em:
+Durante esta etapa do projeto adquiri experiência prática em diversos assuntos importantes para o desenvolvimento de software.
 
 
+
+Entre eles destacam-se:
+
+
+
+\- Git Flow;
+
+\- Code Review;
+
+\- gerenciamento de branches;
 
 \- Apache Maven;
 
 \- JavaFX;
 
+\- arquitetura Desktop;
+
+\- gerenciamento de dependências;
+
 \- SQLite;
 
-\- JDBC;
+\- gerenciamento de sessão;
 
-\- Organização de projetos Java;
+\- organização de projetos Java;
 
-\- Arquitetura Desktop;
-
-\- Controle de versão utilizando Git;
-
-\- Revisão de código;
-
-\- Liderança técnica;
-
-\- Integração entre módulos.
+\- integração contínua utilizando GitHub.
 
 
 
-Também desenvolvi habilidades relacionadas ao gerenciamento de equipes de desenvolvimento e organização do fluxo de trabalho.
+Além dos conhecimentos técnicos, a experiência como Líder Técnico permitiu desenvolver habilidades relacionadas à coordenação da equipe, revisão de código e tomada de decisões arquiteturais.
 
 
 
@@ -326,23 +340,19 @@ Também desenvolvi habilidades relacionadas ao gerenciamento de equipes de desen
 
 
 
-\# 7. Limitações Encontradas
+\# 6. Limitações Identificadas
 
 
 
-Embora a aplicação tenha alcançado os objetivos propostos, algumas limitações ainda permanecem.
+Apesar dos resultados alcançados, algumas limitações foram identificadas durante o desenvolvimento.
 
 
 
-A principal delas está relacionada ao sistema de autenticação.
+Atualmente o processo de autenticação realiza a validação diretamente utilizando os dados armazenados na base SQLite.
 
 
 
-Atualmente as credenciais são verificadas diretamente na base de dados, sem utilização de mecanismos de criptografia.
-
-
-
-Essa abordagem atende aos objetivos acadêmicos, porém não seria adequada para um ambiente de produção.
+Embora essa abordagem seja suficiente para fins acadêmicos, ela não atende aos requisitos de segurança esperados em uma aplicação de produção.
 
 
 
@@ -350,31 +360,33 @@ Essa abordagem atende aos objetivos acadêmicos, porém não seria adequada para
 
 
 
-\# 8. Melhorias Futuras
+\# 7. Melhorias Futuras
 
 
 
-Como evolução do projeto, considero importantes as seguintes implementações:
+Como evolução natural do projeto, proponho a implementação das seguintes melhorias:
 
 
 
-\- utilização de BCrypt para armazenamento seguro de senhas;
+\- autenticação utilizando hash criptográfico (BCrypt ou PBKDF2);
 
-\- implementação de diferentes níveis de permissão;
+\- criptografia das credenciais;
 
-\- persistência de sessão;
+\- gerenciamento de permissões por perfil de usuário;
 
-\- autenticação mais robusta;
+\- persistência segura da sessão;
 
-\- modularização da arquitetura;
+\- melhoria da arquitetura utilizando injeção de dependências;
 
-\- melhoria na separação entre camadas da aplicação;
+\- implementação de testes automatizados;
 
-\- ampliação da cobertura de testes.
+\- utilização de banco de dados servidor (PostgreSQL ou MySQL);
+
+\- integração com serviços em nuvem.
 
 
 
-Essas melhorias aproximariam o projeto das práticas utilizadas em aplicações profissionais.
+Essas melhorias aproximariam o sistema de padrões utilizados em aplicações profissionais.
 
 
 
@@ -382,21 +394,21 @@ Essas melhorias aproximariam o projeto das práticas utilizadas em aplicações 
 
 
 
-\# 9. Considerações Finais
+\# 8. Considerações Finais
 
 
 
-Minha participação na segunda etapa do projeto foi voltada principalmente para a liderança técnica, organização da infraestrutura do sistema e desenvolvimento de componentes fundamentais para a aplicação.
+Minha atuação durante a segunda etapa concentrou-se tanto na liderança técnica quanto na implementação de componentes estruturais do projeto.
 
 
 
-Além das implementações realizadas, procurei garantir a qualidade do código produzido pela equipe por meio da revisão técnica das alterações, da organização do repositório e da padronização da arquitetura.
+As contribuições realizadas envolveram desde a organização do ambiente de desenvolvimento até a implementação de mecanismos fundamentais para o funcionamento da aplicação Desktop.
 
 
 
-A experiência proporcionou um aprofundamento significativo em desenvolvimento Java Desktop utilizando JavaFX, gerenciamento de dependências com Maven, integração com banco de dados SQLite e utilização de boas práticas de desenvolvimento colaborativo.
+A configuração do Maven, a implementação do gerenciamento de sessão e a administração do fluxo de desenvolvimento contribuíram diretamente para a estabilidade do projeto e para a integração do trabalho realizado pelos demais integrantes.
 
 
 
-Também contribuiu para o desenvolvimento de competências relacionadas à liderança técnica, tomada de decisões arquiteturais e coordenação do fluxo de desenvolvimento em equipe, conhecimentos que certamente serão importantes para projetos futuros e para minha formação como Engenheiro da Computação.
+Além do crescimento técnico obtido durante o desenvolvimento, a experiência fortaleceu competências relacionadas à liderança, organização de equipes, arquitetura de software e boas práticas de engenharia de software, conhecimentos que certamente serão aplicados em projetos futuros.
 

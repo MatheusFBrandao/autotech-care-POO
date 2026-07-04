@@ -43,3 +43,16 @@
 
 * **Dependência de Armazenamento Local (Localhost):**  
   O SQLite opera por meio da manipulação de um arquivo físico e local de leitura/escrita simultânea (`autotech.db`). Embora atenda perfeitamente aos requisitos desktop, limita a expansão do software[cite: 2]. Como melhoria futura, pretendo refatorar a camada DAO para suportar SGBDs centralizados baseados em rede (como PostgreSQL).
+
+---
+
+## V. Reflexão Crítica: Experiência, Aprendizados e Resultados
+
+* **Experiência como Arquiteto:**  
+  Atuar como Arquiteto de Software e Engenheiro de Dados neste projeto foi uma experiência transformadora. O desafio não foi apenas escrever código funcional, mas garantir que a estrutura do sistema suportasse o crescimento do projeto sem perder a integridade dos dados. Aprendi que o papel de um arquiteto é antecipar problemas, como a necessidade de isolamento entre as camadas de interface e persistência, o que foi essencial para mantermos o código organizado e livre de efeitos colaterais em outras partes do sistema.
+
+* **Avaliação de Resultados e Critérios:**  
+  Considero que os resultados alcançados foram extremamente satisfatórios. Atendemos a todos os requisitos exigidos, especialmente no que tange aos pilares da Programação Orientada a Objetos e à persistência estruturada. A transição de um sistema focado apenas em memória para um sistema com banco de dados real (SQLite) foi o ponto de virada que elevou o projeto a um nível profissional. A organização em pacotes (MVC e DAO) e a conformidade com a documentação técnica (UML) demonstraram que o grupo possui uma visão clara de ciclo de vida de software.
+
+* **Desafios e Aprendizados:**  
+  O desafio técnico mais marcante foi o mapeamento entre a herança da POO e a estrutura relacional do SQL. Superar isso me ensinou que, na prática, engenharia de software é a arte de criar pontes entre mundos diferentes. Além disso, a gestão do versionamento e a padronização do código pelo Git foram lições práticas valiosas de trabalho em equipe. Saio deste projeto com a confiança de que entendo não apenas como fazer um programa rodar, mas como estruturá-lo para ser, de fato, um software sustentável e escalável.

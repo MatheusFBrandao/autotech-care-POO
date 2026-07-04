@@ -119,11 +119,19 @@ public class LoginView {
     }
 
     private void cadastrarECadastrar(String nome, String telefone) {
+        String telefoneLimpo = telefone != null ? telefone.replaceAll("[^0-9]", "") : "";
+
         if (nome == null || nome.isBlank() || telefone == null || telefone.isBlank()) {
             exibirErro("Informe nome e telefone para concluir o cadastro.");
             return;
         }
-        Cliente novoCliente = new Cliente(nome.trim(), telefone.trim());
+
+        if (!validarTelefone(telefoneLimpo)) {
+            exibirErro("Telefone inválido! Use apenas números (DDD + número).");
+            return;
+        }
+
+        Cliente novoCliente = new Cliente(nome.trim(), telefoneLimpo);
         clienteDAO.inserir(novoCliente);
         SessionManager.login(novoCliente);
         Main.mostrarPrincipal();
@@ -132,5 +140,9 @@ public class LoginView {
     private void exibirErro(String texto) {
         mensagemErro.setText(texto);
         mensagemErro.setVisible(true);
+    }
+
+    private boolean validarTelefone(String telefone) {
+        return telefone != null && telefone.matches("^\\d{10,11}$");
     }
 }

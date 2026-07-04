@@ -20,6 +20,10 @@ import java.util.Optional;
  */
 public class CadastroVeiculoDialog {
 
+    private static boolean validarPlaca(String placa) {
+        return placa != null && placa.matches("^[A-Z]{3}[0-9][A-Z][0-9]{2}$");
+    }
+
     public static Optional<Carro> mostrar() {
         Stage modal = new Stage(StageStyle.UTILITY);
         modal.initOwner(Main.getPrimaryStage());
@@ -69,22 +73,30 @@ public class CadastroVeiculoDialog {
 
         botaoSalvar.setOnAction(e -> {
             String modelo = campoModelo.getText();
-            String placa = campoPlaca.getText();
-            if (modelo == null || modelo.isBlank() || placa == null || placa.isBlank()) {
-                mensagemErro.setText("Informe o modelo e a placa do veículo.");
+            String placa = campoPlaca.getText().toUpperCase();
+            if (modelo == null || modelo.isBlank()) {
+                mensagemErro.setText("Informe o modelo do veículo.");
+                return;
+            }
+            if (!validarPlaca(placa)) {
+                mensagemErro.setText("Placa inválida! Use o formato ABC1D23.");
                 return;
             }
             try {
                 if (radioBateria.isSelected()) {
                     int vidaUtil = Integer.parseInt(campoBateria.getText().trim());
-                    resultado[0] = Optional.of(new CarroBateria(modelo.trim(), placa.trim(), vidaUtil));
+                    resultado[0] = Optional.of(new CarroBateria(modelo.trim(), placa, vidaUtil));
                 } else {
                     double nivelOleo = Double.parseDouble(campoMotor.getText().trim().replace(",", "."));
-                    resultado[0] = Optional.of(new CarroMotor(modelo.trim(), placa.trim(), nivelOleo));
+                    if (nivelOleo < 0 || nivelOleo > 100) {
+                        mensagemErro.setText("Nível de óleo deve estar entre 0% e 100%.");
+                        return;
+                    }
+                    resultado[0] = Optional.of(new CarroMotor(modelo.trim(), placa, nivelOleo));
                 }
                 modal.close();
             } catch (NumberFormatException ex) {
-                mensagemErro.setText("Informe um valor numérico válido para o campo específico do tipo de veículo.");
+                mensagemErro.setText("Informe um valor numérico válido para o campo específico.");
             }
         });
 

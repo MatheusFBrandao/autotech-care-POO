@@ -21,10 +21,10 @@ public class CarroMotor extends Carro implements IVerificavel {
     public String realizarCheckup() {
         String criticidade;
         String observacao;
-        if (nivelOleo < 1.0) {
+        if (nivelOleo < 20.0) {
             criticidade = "Alto";
             observacao = "Nível baixo de óleo, risco de dano ao motor.";
-        } else if (nivelOleo < 2.5) {
+        } else if (nivelOleo < 40.0) {
             criticidade = "Médio";
             observacao = "Nível adequado por ora, troca recomendada em breve.";
         } else {

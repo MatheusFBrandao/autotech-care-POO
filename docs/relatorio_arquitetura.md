@@ -56,3 +56,5 @@
 
 * **Desafios e Aprendizados:**  
   O desafio técnico mais marcante foi o mapeamento entre a herança da POO e a estrutura relacional do SQL. Superar isso me ensinou que, na prática, engenharia de software é a arte de criar pontes entre mundos diferentes. Além disso, a gestão do versionamento e a padronização do código pelo Git foram lições práticas valiosas de trabalho em equipe. Saio deste projeto com a confiança de que entendo não apenas como fazer um programa rodar, mas como estruturá-lo para ser, de fato, um software sustentável e escalável.
+
+* Link da Apresentação: https://drive.google.com/file/d/1s2V_wGswDw_DPnAKF3DL-5sAyN8vkCdB/view?usp=sharing

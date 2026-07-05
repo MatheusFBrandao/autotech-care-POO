@@ -1,4 +1,7 @@
-# RELATÓRIO INDIVIDUAL DE CONCLUSÃO DE PROJETO: MATHEUS BRANDÃO
+# RELATÓRIO INDIVIDUAL DE CONCLUSÃO DE PROJETO: 
+
+**Integrante:** Matheus Freitas Brandão
+
 **Cargo Cadastrado:** Arquiteto de Software e Engenheiro de Dados
 
 ---
@@ -42,7 +45,7 @@
 ## IV. Limitações Identificadas e Plano de Melhorias Futuras
 
 * **Dependência de Armazenamento Local (Localhost):**  
-  O SQLite opera por meio da manipulação de um arquivo físico e local de leitura/escrita simultânea (`autotech.db`). Embora atenda perfeitamente aos requisitos desktop, limita a expansão do software[cite: 2]. Como melhoria futura, pretendo refatorar a camada DAO para suportar SGBDs centralizados baseados em rede (como PostgreSQL).
+  O SQLite opera por meio da manipulação de um arquivo físico e local de leitura/escrita simultânea (`autotech.db`). Embora atenda perfeitamente aos requisitos desktop, limita a expansão do software. Como melhoria futura, pretendo refatorar a camada DAO para suportar SGBDs centralizados baseados em rede (como PostgreSQL).
 
 ---
 
